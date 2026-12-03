@@ -31,7 +31,7 @@ function AdministratorApp() {
   });
 
   if (sessionQuery.isPending) {
-    return <main><p>Checking your sign-in...</p></main>;
+    return <main><p>Comprobando tu sesión...</p></main>;
   }
 
   if (sessionQuery.isError) {

@@ -122,6 +122,28 @@ test("app_restores_session_after_reload_with_valid_refresh_cookie", async () => 
   await act(async () => root.unmount());
 });
 
+test("session_check_loading_message_is_in_spanish", async () => {
+  document.body.innerHTML = '<div id="root"></div>';
+  const container = document.getElementById("root")!;
+  const root = createRoot(container);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
+  http.get.mockImplementationOnce(() => new Promise(() => {}));
+
+  await act(async () => {
+    root.render(
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    );
+  });
+
+  expect(container.textContent).toContain("Comprobando tu sesión...");
+
+  await act(async () => root.unmount());
+});
+
 test("signed_out_app_renders_email_and_password_fields", async () => {
   document.body.innerHTML = '<div id="root"></div>';
   const container = document.getElementById("root")!;
