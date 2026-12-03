@@ -1,5 +1,13 @@
 # DanceHub CRM agent context
 
+## Development guidelines
+
+- For backend work, follow [backend.md](.agents/backend/backend.md) and its
+  [architecture reference](.agents/backend/backend_architecture.md).
+- For frontend work, follow [frontend.md](.agents/frontend/frontend.md).
+- Use [Conventional Commits](https://www.conventionalcommits.org/) for commit
+  messages, for example `docs: add development guidelines`.
+
 ## Product
 
 DanceHub CRM is a dance academy CRM. An academy can have multiple individual administrators.
