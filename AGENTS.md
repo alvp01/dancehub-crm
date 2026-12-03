@@ -8,6 +8,13 @@
 - Use [Conventional Commits](https://www.conventionalcommits.org/) for commit
   messages, for example `docs: add development guidelines`.
 
+## Language and frontend scope
+
+- Communicate with the user in English.
+- All user-facing text displayed in the frontend must be in general Spanish; keep code in English.
+- When refactoring the frontend, align existing components and organization with
+  [.agents/frontend/frontend.md](.agents/frontend/frontend.md).
+
 ## Product
 
 DanceHub CRM is a dance academy CRM. An academy can have multiple individual administrators.
