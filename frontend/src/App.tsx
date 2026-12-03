@@ -35,7 +35,7 @@ function AdministratorApp() {
   }
 
   if (sessionQuery.isError) {
-    return <main><p role="alert">Could not verify your sign-in.</p></main>;
+    return <main><p role="alert">No se pudo verificar tu sesión.</p></main>;
   }
 
   if (!sessionQuery.data) {

@@ -144,6 +144,36 @@ test("session_check_loading_message_is_in_spanish", async () => {
   await act(async () => root.unmount());
 });
 
+test("session_check_failure_message_is_in_spanish", async () => {
+  document.body.innerHTML = '<div id="root"></div>';
+  const container = document.getElementById("root")!;
+  const root = createRoot(container);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
+  http.get.mockRejectedValueOnce({
+    isAxiosError: true,
+    response: { status: 503 }
+  });
+
+  await act(async () => {
+    root.render(
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    );
+  });
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+
+  expect(container.querySelector('[role="alert"]')?.textContent).toBe(
+    "No se pudo verificar tu sesión."
+  );
+
+  await act(async () => root.unmount());
+});
+
 test("signed_out_app_renders_email_and_password_fields", async () => {
   document.body.innerHTML = '<div id="root"></div>';
   const container = document.getElementById("root")!;
