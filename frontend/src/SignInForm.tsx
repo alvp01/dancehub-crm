@@ -38,7 +38,7 @@ export default function SignInForm({
             required
           />
           <button type="submit" disabled={signIn.isPending}>Iniciar sesión</button>
-          {signIn.isError && <p role="alert">Email or password is incorrect.</p>}
+          {signIn.isError && <p role="alert">El correo electrónico o la contraseña son incorrectos.</p>}
         </form>
       </section>
     </main>

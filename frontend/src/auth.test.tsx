@@ -261,7 +261,7 @@ test("sign_in_form_displays_generic_error_for_invalid_credentials", async () => 
   });
 
   expect(container.querySelector('[role="alert"]')?.textContent).toBe(
-    "Email or password is incorrect."
+    "El correo electrónico o la contraseña son incorrectos."
   );
 
   await act(async () => root.unmount());
