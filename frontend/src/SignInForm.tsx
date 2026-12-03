@@ -25,11 +25,11 @@ export default function SignInForm({
   return (
     <main>
       <section>
-        <h1>Sign in to DanceHub</h1>
+        <h1>Inicia sesión en DanceHub</h1>
         <form onSubmit={submit}>
-          <label htmlFor="email">Email</label>
+          <label htmlFor="email">Correo electrónico</label>
           <input id="email" name="email" type="email" autoComplete="username" required />
-          <label htmlFor="password">Password</label>
+          <label htmlFor="password">Contraseña</label>
           <input
             id="password"
             name="password"
@@ -37,7 +37,7 @@ export default function SignInForm({
             autoComplete="current-password"
             required
           />
-          <button type="submit" disabled={signIn.isPending}>Sign in</button>
+          <button type="submit" disabled={signIn.isPending}>Iniciar sesión</button>
           {signIn.isError && <p role="alert">Email or password is incorrect.</p>}
         </form>
       </section>

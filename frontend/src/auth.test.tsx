@@ -155,6 +155,41 @@ test("signed_out_app_renders_email_and_password_fields", async () => {
   await act(async () => root.unmount());
 });
 
+test("signed_out_sign_in_labels_and_actions_are_in_spanish", async () => {
+  document.body.innerHTML = '<div id="root"></div>';
+  const container = document.getElementById("root")!;
+  const root = createRoot(container);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
+  http.get.mockRejectedValueOnce({
+    isAxiosError: true,
+    response: { status: 401 }
+  });
+  http.post.mockRejectedValueOnce({
+    isAxiosError: true,
+    response: { status: 401 }
+  });
+
+  await act(async () => {
+    root.render(
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    );
+  });
+  await act(async () => {
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+
+  expect(container.querySelector("h1")?.textContent).toBe("Inicia sesión en DanceHub");
+  expect(container.querySelector('label[for="email"]')?.textContent).toBe("Correo electrónico");
+  expect(container.querySelector('label[for="password"]')?.textContent).toBe("Contraseña");
+  expect(container.querySelector('button[type="submit"]')?.textContent).toBe("Iniciar sesión");
+
+  await act(async () => root.unmount());
+});
+
 test("sign_in_form_submits_credentials_and_returns_administrator_session", async () => {
   document.body.innerHTML = '<div id="root"></div>';
   const container = document.getElementById("root")!;
@@ -322,7 +357,7 @@ test("signed_in_app_sign_out_returns_to_sign_in", async () => {
   });
 
   expect(http.post).toHaveBeenCalledWith("/api/v1/auth/logout");
-  expect(container.textContent).toContain("Sign in to DanceHub");
+  expect(container.textContent).toContain("Inicia sesión en DanceHub");
 
   await act(async () => root.unmount());
 });
