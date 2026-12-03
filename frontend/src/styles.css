@@ -44,23 +44,36 @@ section {
   place-content: start center;
 }
 
-.registration h1 {
+.sign-in {
+  grid-template-columns: minmax(0, 30rem);
+}
+
+.registration h1,
+.sign-in h1 {
   font-size: clamp(2rem, 5vw, 3rem);
 }
 
-.registration form {
+.sign-in h1 {
+  margin-bottom: 1rem;
+}
+
+.registration form,
+.sign-in form {
   display: grid;
   gap: 0.5rem;
   width: min(100%, 30rem);
 }
 
-.registration label {
+.registration label,
+.sign-in label {
   margin-top: 0.5rem;
   font-weight: 600;
 }
 
 .registration input,
-.registration button {
+.registration button,
+.sign-in input,
+.sign-in button {
   box-sizing: border-box;
   width: 100%;
   padding: 0.75rem;
@@ -69,7 +82,8 @@ section {
   font: inherit;
 }
 
-.registration button {
+.registration button,
+.sign-in button {
   margin-top: 0.5rem;
   border-color: #6d4aff;
   background: #6d4aff;
@@ -78,16 +92,19 @@ section {
   cursor: pointer;
 }
 
-.registration button:disabled {
+.registration button:disabled,
+.sign-in button:disabled {
   cursor: wait;
   opacity: 0.7;
 }
 
-.registration :focus-visible {
+.registration :focus-visible,
+.sign-in :focus-visible {
   outline: 3px solid #6d4aff;
   outline-offset: 3px;
 }
 
-.registration p {
+.registration p,
+.sign-in p {
   margin: 0.25rem 0;
 }

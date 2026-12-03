@@ -23,7 +23,7 @@ export default function SignInForm({
   }
 
   return (
-    <main>
+    <main className="sign-in">
       <section>
         <h1>Inicia sesión en DanceHub</h1>
         <form onSubmit={submit}>
