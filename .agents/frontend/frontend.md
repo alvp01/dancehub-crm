@@ -10,11 +10,10 @@ and retries a request after refreshing an expired session. Some errors are
 shown inline.
 
 The practices below are development targets, not a claim that the existing
-frontend fully implements them. In particular, its current structure is not
-yet feature-oriented, it has no reusable customizable toast components, and
-selective service retries and graceful degradation are not fully implemented.
-Some existing screens contain English text; user-facing text must be in general
-Spanish as specified in [AGENTS.md](../../AGENTS.md).
+frontend fully implements them. In particular, selective service retries and
+graceful degradation are not fully implemented. Some existing screens contain
+English text; user-facing text must be in general Spanish as specified in
+[AGENTS.md](../../AGENTS.md).
 
 ## Required skills
 
@@ -24,6 +23,13 @@ For frontend development, agents must use these skills:
 - `vercel-composition-patterns`
 - `vercel-react-best-practices`
 - `vercel-react-view-transitions`
+
+## Design system
+
+- Use Material UI as the shared design system and the application theme for
+  consistent branding and semantic colors.
+- Support `success`, `alert`, `info`, and `warning` color schemes for
+  notifications. Map `alert` to Material UI's `error` palette.
 
 ## Feature-oriented architecture
 
@@ -69,10 +75,10 @@ For frontend development, agents must use these skills:
 
 ## Notifications and verification
 
-- Provide reusable, customizable toast components for success and failure
-  feedback. Ensure messages are accessible, meaningful, and dismissible when
-  appropriate; do not rely on a toast as the only indication of a persistent
-  error or a required action.
+- Provide reusable, customizable toast components using the shared notification
+  color schemes. Ensure messages are accessible, meaningful, and dismissible
+  when appropriate; do not rely on a toast as the only indication of a
+  persistent error or a required action.
 - Add focused tests for changed behavior, including retry and failure states
   where applicable. Run frontend tests through Docker Compose as described in
   [AGENTS.md](../../AGENTS.md).
