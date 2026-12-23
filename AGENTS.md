@@ -7,6 +7,9 @@
 - For frontend work, follow [frontend.md](.agents/frontend/frontend.md).
 - Use [Conventional Commits](https://www.conventionalcommits.org/) for commit
   messages, for example `docs: add development guidelines`.
+- When creating Trello cards on the DanceHub board, prefix each title with the
+  next board-wide number (for example, `#12`). Continue after the highest
+  number already used, including archived cards, and never reuse a number.
 
 ## Language and frontend scope
 
