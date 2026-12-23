@@ -24,6 +24,40 @@ afterEach(() => {
   window.history.replaceState({}, "", "/");
 });
 
+test("registration_form_displays_all_labels_and_password_requirements_in_spanish", async () => {
+  window.history.replaceState({}, "", "/operator/register");
+  document.body.innerHTML = '<div id="root"></div>';
+  const container = document.getElementById("root")!;
+  const root = createRoot(container);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
+
+  await act(async () => {
+    root.render(
+      <QueryClientProvider client={queryClient}>
+        <App />
+      </QueryClientProvider>
+    );
+  });
+
+  expect(container.textContent).toContain("Registrar una academia");
+  expect(Array.from(container.querySelectorAll("label")).map((label) => label.textContent)).toEqual([
+    "Clave de operador",
+    "Nombre de la academia",
+    "Teléfono de la academia",
+    "Nombre del administrador",
+    "Correo electrónico del administrador",
+    "Contraseña del administrador"
+  ]);
+  expect(container.textContent).toContain(
+    "Al menos 12 caracteres, una letra mayúscula, un número y uno de estos caracteres: - ! # = ?."
+  );
+  expect(container.querySelector('button[type="submit"]')?.textContent).toBe("Registrar academia");
+
+  await act(async () => root.unmount());
+});
+
 test("registration form submits details and displays server errors and success", async () => {
   window.history.replaceState({}, "", "/operator/register");
   document.body.innerHTML = '<div id="root"></div>';

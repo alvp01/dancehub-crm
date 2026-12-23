@@ -37,20 +37,20 @@ export default function RegistrationForm() {
 
   return (
     <main className="registration">
-      <h1>Register an academy</h1>
+      <h1>Registrar una academia</h1>
       <section>
         <form onSubmit={submit}>
-          <label htmlFor="operator-secret">Operator secret</label>
+          <label htmlFor="operator-secret">Clave de operador</label>
           <input id="operator-secret" name="operator_secret" type="password" required />
-          <label htmlFor="academy-name">Academy name</label>
+          <label htmlFor="academy-name">Nombre de la academia</label>
           <input id="academy-name" name="academy_name" required />
-          <label htmlFor="academy-phone">Academy phone</label>
+          <label htmlFor="academy-phone">Teléfono de la academia</label>
           <input id="academy-phone" name="academy_phone" type="tel" required />
-          <label htmlFor="administrator-name">Administrator name</label>
+          <label htmlFor="administrator-name">Nombre del administrador</label>
           <input id="administrator-name" name="administrator_name" required />
-          <label htmlFor="administrator-email">Administrator email</label>
+          <label htmlFor="administrator-email">Correo electrónico del administrador</label>
           <input id="administrator-email" name="administrator_email" type="email" required />
-          <label htmlFor="administrator-password">Administrator password</label>
+          <label htmlFor="administrator-password">Contraseña del administrador</label>
           <input
             id="administrator-password"
             name="administrator_password"
@@ -59,9 +59,9 @@ export default function RegistrationForm() {
             required
           />
           <p id="password-requirements">
-            At least 12 characters, an uppercase letter, a digit, and one of - ! # = ?.
+            Al menos 12 caracteres, una letra mayúscula, un número y uno de estos caracteres: - ! # = ?.
           </p>
-          <button type="submit" disabled={registration.isPending}>Register academy</button>
+          <button type="submit" disabled={registration.isPending}>Registrar academia</button>
           {registration.isError ? <p role="alert">{errorMessage}</p> : null}
           {registration.isSuccess ? <p role="status">Academy registered.</p> : null}
         </form>
