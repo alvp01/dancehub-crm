@@ -29,9 +29,25 @@ For frontend development, agents must use these skills:
 
 - Apply screaming architecture: organize new code around business features
   and workflows so the domain is apparent from the directory structure.
-  Keep feature-specific components, hooks, services, and tests together.
+  Use descriptive folders under `frontend/src/` and keep each feature's
+  components, hooks, services, and tests together instead of growing a flat
+  source root.
+- Use `frontend/src/api/` for Axios client configuration, external-service
+  integrations, and related API services and types.
+- Use `frontend/src/components/` for reusable components shared across
+  application features. Keep feature-specific components with their feature.
+- Use `frontend/src/auth/` for sign-in and authentication UI, including
+  sign-up UI only where that flow is explicitly in product scope. Academy
+  registration remains operator-only unless a task explicitly changes that
+  requirement.
+- Use `frontend/src/hooks/` for custom hooks shared across features; keep
+  feature-specific hooks with the feature that owns them.
+- Add other descriptive folders for distinct features and responsibilities
+  as the application grows; do not create empty folders or move unrelated
+  code just to match a template.
+- If unsure about a folder's naming convention or where a new feature file
+  belongs, ask the user for clarification before creating or moving files.
 - Place genuinely shared UI, utilities, and infrastructure in shared modules.
-  Avoid moving unrelated existing code solely to match a directory template.
 - Build reusable, composable components with clear typed interfaces. Keep
   feature-specific behavior close to its feature rather than adding unrelated
   options to shared components.
