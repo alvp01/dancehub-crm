@@ -3,8 +3,8 @@ import { createRoot } from "react-dom/client";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { afterEach, expect, test, vi } from "vitest";
 
-import App from "./App";
-import { fetchHealthMessage } from "./api";
+import App from "../App";
+import { fetchHealthMessage } from "../api/services";
 import SignInForm from "./SignInForm";
 
 const http = vi.hoisted(() => ({

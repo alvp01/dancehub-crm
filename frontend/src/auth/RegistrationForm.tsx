@@ -1,16 +1,39 @@
 import { useMutation } from "@tanstack/react-query";
 import axios from "axios";
-import type { FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 
-import { registerAcademy } from "./api";
+import { registerAcademy, signOutAdministrator } from "../api/services";
+import Toast from "../components/Toast";
 
-export default function RegistrationForm() {
+export default function RegistrationForm({ onComplete }: { onComplete: () => void }) {
+  const [showErrorToast, setShowErrorToast] = useState(false);
+  const signOut = useMutation({
+    mutationFn: signOutAdministrator,
+    onSuccess: onComplete
+  });
   const registration = useMutation({
     mutationFn: ({ details, secret }: {
       details: Parameters<typeof registerAcademy>[0];
       secret: string;
-    }) => registerAcademy(details, secret)
+    }) => registerAcademy(details, secret),
+    onMutate: () => setShowErrorToast(false),
+    onError: () => setShowErrorToast(true),
+    onSuccess: () => signOut.mutate()
   });
+
+  if (registration.isSuccess) {
+    return (
+      <main className="registration">
+        <p>La academia se registró correctamente.</p>
+        {signOut.isError ? (
+          <>
+            <p role="alert">No se pudo cerrar la sesión. Inténtalo de nuevo.</p>
+            <button type="button" onClick={() => signOut.mutate()}>Reintentar</button>
+          </>
+        ) : <p>Cerrando la sesión...</p>}
+      </main>
+    );
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -27,16 +50,26 @@ export default function RegistrationForm() {
     });
   }
 
-  let errorMessage = "Could not register the academy. Please try again.";
+  let errorMessage = "No se pudo registrar la academia. Inténtalo de nuevo.";
   if (axios.isAxiosError(registration.error)) {
-    const detail: unknown = registration.error.response?.data?.detail;
-    if (typeof detail === "string") {
-      errorMessage = detail;
+    switch (registration.error.response?.status) {
+      case 403:
+        errorMessage = "La clave de operador no es válida.";
+        break;
+      case 409:
+        errorMessage = "El nombre, teléfono o correo ya están registrados. Revisa los datos.";
+        break;
+      case 422:
+        errorMessage = "Revisa los datos y la contraseña e inténtalo de nuevo.";
+        break;
     }
   }
 
   return (
     <main className="registration">
+      {registration.isError && showErrorToast && (
+        <Toast message={errorMessage} role="alert" onDismiss={() => setShowErrorToast(false)} />
+      )}
       <h1>Registrar una academia</h1>
       <section>
         <form onSubmit={submit}>
@@ -62,8 +95,7 @@ export default function RegistrationForm() {
             Al menos 12 caracteres, una letra mayúscula, un número y uno de estos caracteres: - ! # = ?.
           </p>
           <button type="submit" disabled={registration.isPending}>Registrar academia</button>
-          {registration.isError ? <p role="alert">{errorMessage}</p> : null}
-          {registration.isSuccess ? <p role="status">Academy registered.</p> : null}
+          {registration.isError ? <p>{errorMessage}</p> : null}
         </form>
       </section>
     </main>

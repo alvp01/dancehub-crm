@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import type { FormEvent } from "react";
 
-import { signInAdministrator, type AdministratorSession } from "./api";
+import { signInAdministrator, type AdministratorSession } from "../api/services";
 
 export default function SignInForm({
   onSignIn

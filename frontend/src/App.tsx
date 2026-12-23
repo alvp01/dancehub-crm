@@ -1,23 +1,41 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 
 import {
   fetchAdministratorSession,
-  fetchHealthMessage,
-  signOutAdministrator,
-  type AdministratorSession
-} from "./api";
-import RegistrationForm from "./RegistrationForm";
-import SignInForm from "./SignInForm";
+  signOutAdministrator
+} from "./api/services";
+import RegistrationForm from "./auth/RegistrationForm";
+import SignInForm from "./auth/SignInForm";
+import Toast from "./components/Toast";
+import Home from "./dashboard/Home";
 
 export default function App() {
-  if (window.location.pathname === "/operator/register") {
-    return <RegistrationForm />;
+  const queryClient = useQueryClient();
+  const [registrationComplete, setRegistrationComplete] = useState(false);
+  const [showToast, setShowToast] = useState(false);
+
+  if (registrationComplete) {
+    return (
+      <>
+        {showToast && <Toast message="Academia registrada correctamente." onDismiss={() => setShowToast(false)} />}
+        <SignInForm onSignIn={(administrator) => {
+          queryClient.setQueryData(["administrator-session"], administrator);
+          setRegistrationComplete(false);
+        }} />
+      </>
+    );
   }
 
-  return <AdministratorApp />;
+  return <AdministratorApp onRegistrationComplete={() => {
+      queryClient.setQueryData(["administrator-session"], null);
+      window.history.replaceState({}, "", "/");
+      setShowToast(true);
+      setRegistrationComplete(true);
+  }} />;
 }
 
-function AdministratorApp() {
+function AdministratorApp({ onRegistrationComplete }: { onRegistrationComplete: () => void }) {
   const queryClient = useQueryClient();
   const sessionQuery = useQuery({
     queryKey: ["administrator-session"],
@@ -30,7 +48,14 @@ function AdministratorApp() {
       queryClient.setQueryData(["administrator-session"], null)
   });
 
-  if (sessionQuery.isPending) {
+  const isRegistration = window.location.pathname === "/operator/register";
+  useEffect(() => {
+    if (isRegistration && !sessionQuery.isFetching && !sessionQuery.isError && sessionQuery.data) {
+      window.history.replaceState({}, "", "/");
+    }
+  }, [isRegistration, sessionQuery.isFetching, sessionQuery.isError, sessionQuery.data]);
+
+  if (sessionQuery.isPending || (isRegistration && sessionQuery.isFetching)) {
     return <main><p>Comprobando tu sesión...</p></main>;
   }
 
@@ -39,6 +64,9 @@ function AdministratorApp() {
   }
 
   if (!sessionQuery.data) {
+    if (isRegistration) {
+      return <RegistrationForm onComplete={onRegistrationComplete} />;
+    }
     return (
       <SignInForm
         onSignIn={(administrator) =>
@@ -54,35 +82,5 @@ function AdministratorApp() {
       onSignOut={() => signOut.mutate()}
       signOutError={signOut.isError}
     />
-  );
-}
-
-function Home({
-  administrator,
-  onSignOut,
-  signOutError
-}: {
-  administrator: AdministratorSession;
-  onSignOut: () => void;
-  signOutError: boolean;
-}) {
-  const healthQuery = useQuery({
-    queryKey: ["health-message"],
-    queryFn: fetchHealthMessage
-  });
-
-  return (
-    <main>
-      <p className="eyebrow">Dance academy CRM</p>
-      <h1>{administrator.academy_name}</h1>
-      <p>Signed in as {administrator.name}</p>
-      <button type="button" onClick={onSignOut}>Sign out</button>
-      {signOutError && <p role="alert">Could not sign out. Please try again.</p>}
-      <section aria-live="polite">
-        {healthQuery.isPending && <p>Connecting to the backend...</p>}
-        {healthQuery.isError && <p>Could not reach the backend.</p>}
-        {healthQuery.data && <p>{healthQuery.data}</p>}
-      </section>
-    </main>
   );
 }
