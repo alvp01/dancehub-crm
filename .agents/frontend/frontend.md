@@ -11,9 +11,9 @@ shown inline.
 
 The practices below are development targets, not a claim that the existing
 frontend fully implements them. In particular, selective service retries and
-graceful degradation are not fully implemented. Some existing screens contain
-English text; user-facing text must be in general Spanish as specified in
-[AGENTS.md](../../AGENTS.md).
+graceful degradation are not fully implemented. Some existing screens are not
+yet multilingual; new user-facing text must support English and general
+Spanish as specified in [AGENTS.md](../../AGENTS.md).
 
 ## Required skills
 
@@ -75,10 +75,10 @@ For frontend development, agents must use these skills:
 
 ## User-facing text
 
-- When adding frontend functionality, add its user-facing text to the
-  centralized language entries and reuse existing entries where appropriate.
-- Maintain entries for English and Spanish as the multilingual feature is
-  introduced. Until then, follow the current Spanish-language requirement.
+- When adding frontend functionality, put user-facing text in the centralized
+  language map at `frontend/src/utils/i18n/translations.ts`, grouped by
+  language and feature. Reuse existing entries where appropriate.
+- Maintain English and general Spanish entries for user-facing text.
 
 ## Notifications and verification
 
