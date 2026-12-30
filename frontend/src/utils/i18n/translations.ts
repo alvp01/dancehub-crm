@@ -1,0 +1,20 @@
+export const translations = {
+  en: {
+    signIn: {
+      title: "Sign in to DanceHub",
+      email: "Email",
+      password: "Password",
+      submit: "Sign in",
+      error: "Email or password is incorrect."
+    }
+  },
+  es: {
+    signIn: {
+      title: "Inicia sesión en DanceHub",
+      email: "Correo electrónico",
+      password: "Contraseña",
+      submit: "Iniciar sesión",
+      error: "El correo electrónico o la contraseña son incorrectos."
+    }
+  }
+};
