@@ -280,6 +280,56 @@ test("choosing_english_translates_sign_in_content_and_validation", async () => {
   await act(async () => root.unmount());
 });
 
+test("choosing_spanish_translates_sign_in_content_and_validation", async () => {
+  document.body.innerHTML = '<div id="root"></div>';
+  const container = document.getElementById("root")!;
+  const root = createRoot(container);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
+  http.post.mockRejectedValueOnce({
+    isAxiosError: true,
+    response: { status: 401 }
+  });
+
+  await act(async () => {
+    root.render(
+      <QueryClientProvider client={queryClient}>
+        <SignInForm />
+      </QueryClientProvider>
+    );
+  });
+
+  const buttons = Array.from(container.querySelectorAll("button"));
+  await act(async () => {
+    buttons.find((button) => button.textContent?.trim() === "English")!.click();
+  });
+  (document.getElementById("email") as HTMLInputElement).value = "jamie@example.com";
+  (document.getElementById("password") as HTMLInputElement).value = "wrong-password";
+  await act(async () => {
+    container.querySelector("form")!.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true })
+    );
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+  expect(container.querySelector('[role="alert"]')?.textContent).toBe(
+    "Email or password is incorrect."
+  );
+  await act(async () => {
+    buttons.find((button) => button.textContent?.trim() === "Español")!.click();
+  });
+
+  expect(container.querySelector("h1")?.textContent).toBe("Inicia sesión en DanceHub");
+  expect(container.querySelector('label[for="email"]')?.textContent).toBe("Correo electrónico");
+  expect(container.querySelector('label[for="password"]')?.textContent).toBe("Contraseña");
+  expect(container.querySelector('button[type="submit"]')?.textContent).toBe("Iniciar sesión");
+  expect(container.querySelector('[role="alert"]')?.textContent).toBe(
+    "El correo electrónico o la contraseña son incorrectos."
+  );
+
+  await act(async () => root.unmount());
+});
+
 test("signed_out_sign_in_labels_and_actions_are_in_spanish", async () => {
   document.body.innerHTML = '<div id="root"></div>';
   const container = document.getElementById("root")!;
