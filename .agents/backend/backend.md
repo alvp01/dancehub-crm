@@ -17,6 +17,12 @@ project layout and responsibilities.
 - Use appropriate HTTP methods and status codes, and keep OpenAPI documentation
   accurate for each endpoint.
 
+## Database models
+
+- For one-to-many (or X belongs to Y) relationships, place the foreign key on the dependent model.
+  For example, a book belongs to an author through its `author_id` column; an
+  author can have many books.
+
 ## Reliability and security
 
 - Handle expected errors explicitly with appropriate status codes and useful,
@@ -26,8 +32,10 @@ project layout and responsibilities.
   credentials, tokens, or sensitive request data.
 - Configure CORS with explicit trusted origins and only the methods,
   headers, and credentials needed by the frontend.
-- Keep secrets in environment configuration, never in source control.
-  Preserve operator-only registration and existing authentication boundaries.
+- Never hardcode credentials, settings, or configuration values. Load them
+  from external configuration such as environment variables, and keep secrets
+  out of source control. Preserve operator-only registration and existing
+  authentication boundaries.
 - Use asynchronous operations only with compatible non-blocking dependencies;
   do not block the event loop with synchronous I/O.
 - Preserve the separate liveness and database readiness behavior, including

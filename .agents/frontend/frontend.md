@@ -73,6 +73,13 @@ For frontend development, agents must use these skills:
   state, and allow the user to retry. Never present a fallback as a successful
   operation or silently swallow errors.
 
+## User-facing text
+
+- When adding frontend functionality, add its user-facing text to the
+  centralized language entries and reuse existing entries where appropriate.
+- Maintain entries for English and Spanish as the multilingual feature is
+  introduced. Until then, follow the current Spanish-language requirement.
+
 ## Notifications and verification
 
 - Provide reusable, customizable toast components using the shared notification

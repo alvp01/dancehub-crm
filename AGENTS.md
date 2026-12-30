@@ -14,7 +14,7 @@
 ## Language and frontend scope
 
 - Communicate with the user in English.
-- All user-facing text displayed in the frontend must be in general Spanish; keep code in English.
+- All user-facing text displayed in the frontend must be multilingual (general spanish and english); keep code in English.
 - When refactoring the frontend, align existing components and organization with
   [.agents/frontend/frontend.md](.agents/frontend/frontend.md).
 
