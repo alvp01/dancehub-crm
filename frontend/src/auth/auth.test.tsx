@@ -207,6 +207,79 @@ test("signed_out_app_renders_email_and_password_fields", async () => {
   await act(async () => root.unmount());
 });
 
+test("sign_in_screen_exposes_english_and_spanish_language_choices", async () => {
+  document.body.innerHTML = '<div id="root"></div>';
+  const container = document.getElementById("root")!;
+  const root = createRoot(container);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
+
+  await act(async () => {
+    root.render(
+      <QueryClientProvider client={queryClient}>
+        <SignInForm />
+      </QueryClientProvider>
+    );
+  });
+
+  const buttonLabels = Array.from(container.querySelectorAll("button"))
+    .map((button) => button.textContent?.trim());
+
+  expect(buttonLabels).toContain("English");
+  expect(buttonLabels).toContain("Español");
+
+  await act(async () => root.unmount());
+});
+
+test("choosing_english_translates_sign_in_content_and_validation", async () => {
+  document.body.innerHTML = '<div id="root"></div>';
+  const container = document.getElementById("root")!;
+  const root = createRoot(container);
+  const queryClient = new QueryClient({
+    defaultOptions: { queries: { retry: false } }
+  });
+  http.post.mockRejectedValueOnce({
+    isAxiosError: true,
+    response: { status: 401 }
+  });
+
+  await act(async () => {
+    root.render(
+      <QueryClientProvider client={queryClient}>
+        <SignInForm />
+      </QueryClientProvider>
+    );
+  });
+
+  const englishButton = Array.from(container.querySelectorAll("button")).find(
+    (button) => button.textContent?.trim() === "English"
+  );
+  await act(async () => {
+    englishButton!.dispatchEvent(new Event("click", { bubbles: true }));
+  });
+
+  expect(container.querySelector("h1")?.textContent).toBe("Sign in to DanceHub");
+  expect(container.querySelector('label[for="email"]')?.textContent).toBe("Email");
+  expect(container.querySelector('label[for="password"]')?.textContent).toBe("Password");
+  expect(container.querySelector('button[type="submit"]')?.textContent).toBe("Sign in");
+
+  (document.getElementById("email") as HTMLInputElement).value = "jamie@example.com";
+  (document.getElementById("password") as HTMLInputElement).value = "wrong-password";
+  await act(async () => {
+    container.querySelector("form")!.dispatchEvent(
+      new Event("submit", { bubbles: true, cancelable: true })
+    );
+    await new Promise((resolve) => setTimeout(resolve, 0));
+  });
+
+  expect(container.querySelector('[role="alert"]')?.textContent).toBe(
+    "Email or password is incorrect."
+  );
+
+  await act(async () => root.unmount());
+});
+
 test("signed_out_sign_in_labels_and_actions_are_in_spanish", async () => {
   document.body.innerHTML = '<div id="root"></div>';
   const container = document.getElementById("root")!;
