@@ -30,6 +30,13 @@ export interface AdministratorSession {
   academy_name: string;
 }
 
+export class InvalidCredentialsError extends Error {
+  constructor() {
+    super("Invalid credentials.");
+    this.name = "InvalidCredentialsError";
+  }
+}
+
 export async function fetchAdministratorSession(): Promise<AdministratorSession | null> {
   try {
     return await getWithSessionRefresh<AdministratorSession>("/api/v1/auth/me");
@@ -45,7 +52,14 @@ export async function signInAdministrator(credentials: {
   email: string;
   password: string;
 }): Promise<AdministratorSession> {
-  await client.post("/api/v1/auth/login", credentials);
+  try {
+    await client.post("/api/v1/auth/login", credentials);
+  } catch (error) {
+    if (axios.isAxiosError(error) && error.response?.status === 401) {
+      throw new InvalidCredentialsError();
+    }
+    throw error;
+  }
   const session = await fetchAdministratorSession();
   if (!session) {
     throw new Error("Sign-in did not establish an administrator session.");

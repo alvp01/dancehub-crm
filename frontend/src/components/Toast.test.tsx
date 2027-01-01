@@ -41,3 +41,20 @@ test("alert toast announces an error", async () => {
   container.remove();
 });
 
+test("toast exposes the supplied close label", async () => {
+  const container = document.createElement("div");
+  document.body.appendChild(container);
+  const root = createRoot(container);
+  const onDismiss = vi.fn();
+
+  await act(async () => {
+    root.render(<Toast message="Error" onDismiss={onDismiss} closeLabel="Close notification" />);
+  });
+
+  const dismiss = container.querySelector<HTMLButtonElement>('button[aria-label="Close notification"]');
+  expect(dismiss).not.toBeNull();
+  await act(async () => dismiss!.click());
+  expect(onDismiss).toHaveBeenCalledOnce();
+  await act(async () => root.unmount());
+  container.remove();
+});
