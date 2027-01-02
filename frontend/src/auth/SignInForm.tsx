@@ -30,30 +30,68 @@ export default function SignInForm({
   }
 
   return (
-    <main className="sign-in">
-      <section>
-        <h1>{text.title}</h1>
-        <form onSubmit={submit}>
-          <div aria-label="Language">
-            <button type="button" onClick={() => setLanguage("en")}>English</button>
-            <button type="button" onClick={() => setLanguage("es")}>Español</button>
+    <main className="sign-in auth-shell">
+      <section className="auth-card">
+        <aside className="auth-brand" aria-label="DanceHub">
+          <div className="brand-mark" aria-hidden="true">
+            <span>D</span>
+            <span>H</span>
           </div>
-          <label htmlFor="email">{text.email}</label>
-          <input id="email" name="email" type="email" autoComplete="username" aria-invalid={invalidCredentials} required />
-          <label htmlFor="password">{text.password}</label>
-          <input
-            id="password"
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            aria-invalid={invalidCredentials}
-            required
-          />
-          <button type="submit" disabled={signIn.isPending}>{text.submit}</button>
-        </form>
+          <div className="brand-copy">
+            <p className="brand-name">DanceHub</p>
+            <h2>{text.brandTitle}</h2>
+            <p>{text.brandText}</p>
+          </div>
+          <div className="brand-rhythm" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+          </div>
+        </aside>
+        <div className="auth-panel">
+          <div className="language-switch" aria-label={text.languageLabel}>
+            <button
+              type="button"
+              className={language === "en" ? "is-active" : undefined}
+              aria-pressed={language === "en"}
+              onClick={() => setLanguage("en")}
+            >
+              English
+            </button>
+            <button
+              type="button"
+              className={language === "es" ? "is-active" : undefined}
+              aria-pressed={language === "es"}
+              onClick={() => setLanguage("es")}
+            >
+              Español
+            </button>
+          </div>
+          <h1>{text.title}</h1>
+          <form onSubmit={submit}>
+            <label htmlFor="email">{text.email}</label>
+            <input id="email" name="email" type="email" autoComplete="username" aria-invalid={invalidCredentials} required />
+            <label htmlFor="password">{text.password}</label>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autoComplete="current-password"
+              aria-invalid={invalidCredentials}
+              required
+            />
+            <button type="submit" disabled={signIn.isPending}>{text.submit}</button>
+          </form>
+        </div>
       </section>
       {signIn.isError && showError && (
-        <Toast scheme="alert" message={invalidCredentials ? text.error : text.serviceError} closeLabel={text.closeNotification} onDismiss={() => setShowError(false)} />
+        <Toast
+          scheme="alert"
+          message={invalidCredentials ? text.error : text.serviceError}
+          closeLabel={text.closeNotification}
+          onDismiss={() => setShowError(false)}
+        />
       )}
     </main>
   );

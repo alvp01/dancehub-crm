@@ -63,3 +63,13 @@ Run the backend and frontend test suites from the WSL repository root:
 docker compose run --build --no-deps --entrypoint python backend -m pytest -q
 docker compose run --build --no-deps --entrypoint npm frontend test
 ```
+
+The frontend authentication tests exercise protected-route behavior with
+mocked session responses; they do not need a real account. This repository
+does not currently include a browser-based end-to-end or visual test runner.
+Do not put login credentials in this README, source files, screenshots, or
+commits. If a local browser test runner is added, provide its test account via
+local environment variables or a CI secret store (for example,
+`DANCEHUB_VISUAL_TEST_EMAIL` and `DANCEHUB_VISUAL_TEST_PASSWORD`) and use only
+an account provisioned for the non-production environment. Never use
+production credentials for visual testing.
